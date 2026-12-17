@@ -1,0 +1,65 @@
+Pose baseline from the first 5 s of clip B: {"yaw":0.205,"pitch":0.078,"asp":1.18,"roll":1.2,"ear":0.25}
+The shipped thresholds were chosen on all six clips, so the numbers below are in-sample.
+Out-of-sample numbers: --tune (A+B+D -> C+E+F) and --loco (leave one clip out).
+Thresholds: {"yawTol":0.14,"pitchTol":0.08,"aspTol":0.06,"rollTol":11,"closedRatio":0.65}
+all six clips: on-screen seconds 212, not-on seconds 76, unlabelled 17
+  eyes-on precision 96.1%  recall 92.0%  | not-on caught 89.5%
+  confusion  on->on 195  on->not 17  not->on 8  not->not 68
+  by label (label+prediction): {"aa":50,"ao":8,"oo":195,"oa":17,"an":7,"nn":9,"na":2}
+clips A+B+D: on-screen seconds 101, not-on seconds 54, unlabelled 10
+  eyes-on precision 96.0%  recall 96.0%  | not-on caught 92.6%
+  confusion  on->on 97  on->not 4  not->on 4  not->not 50
+  by label (label+prediction): {"aa":34,"ao":4,"oo":97,"oa":4,"an":7,"nn":9}
+clips C+E+F: on-screen seconds 111, not-on seconds 22, unlabelled 7
+  eyes-on precision 96.1%  recall 88.3%  | not-on caught 81.8%
+  confusion  on->on 98  on->not 13  not->on 4  not->not 18
+  by label (label+prediction): {"oo":98,"aa":16,"ao":4,"oa":13,"na":2}
+  clip A: on-screen seconds 38, not-on seconds 18, unlabelled 4
+  eyes-on precision 92.3%  recall 94.7%  | not-on caught 83.3%
+  confusion  on->on 36  on->not 2  not->on 3  not->not 15
+  by label (label+prediction): {"aa":15,"ao":3,"oo":36,"oa":2}
+  clip B: on-screen seconds 45, not-on seconds 0, unlabelled 0
+  eyes-on precision 100.0%  recall 100.0%  | not-on caught 0.0%
+  confusion  on->on 45  on->not 0  not->on 0  not->not 0
+  by label (label+prediction): {"oo":45}
+  clip D: on-screen seconds 18, not-on seconds 36, unlabelled 6
+  eyes-on precision 94.1%  recall 88.9%  | not-on caught 97.2%
+  confusion  on->on 16  on->not 2  not->on 1  not->not 35
+  by label (label+prediction): {"aa":19,"an":7,"nn":9,"oa":2,"oo":16,"ao":1}
+  clip C: on-screen seconds 37, not-on seconds 2, unlabelled 1
+  eyes-on precision 100.0%  recall 100.0%  | not-on caught 100.0%
+  confusion  on->on 37  on->not 0  not->on 0  not->not 2
+  by label (label+prediction): {"oo":37,"aa":2}
+  clip E: on-screen seconds 26, not-on seconds 14, unlabelled 0
+  eyes-on precision 96.3%  recall 100.0%  | not-on caught 92.9%
+  confusion  on->on 26  on->not 0  not->on 1  not->not 13
+  by label (label+prediction): {"oo":26,"ao":1,"aa":13}
+  clip F: on-screen seconds 48, not-on seconds 6, unlabelled 6
+  eyes-on precision 92.1%  recall 72.9%  | not-on caught 50.0%
+  confusion  on->on 35  on->not 13  not->on 3  not->not 3
+  by label (label+prediction): {"oo":35,"oa":13,"ao":3,"aa":1,"na":2}
+
+Comparison detector without landmark geometry (face found + SDK validation code 0):
+all six clips: on-screen seconds 212, not-on seconds 76, unlabelled 17
+  eyes-on precision 79.7%  recall 100.0%  | not-on caught 28.9%
+  confusion  on->on 212  on->not 0  not->on 54  not->not 22
+  by label (label+prediction): {"ao":53,"oo":212,"aa":5,"an":7,"nn":9,"no":1,"na":1}
+
+Seconds where detector and label disagree (held-out clips):
+  E:6 labelled a, detector said on
+  F:3 labelled o, detector said a
+  F:4 labelled o, detector said a
+  F:8 labelled o, detector said a
+  F:9 labelled o, detector said a
+  F:14 labelled a, detector said on
+  F:15 labelled a, detector said on
+  F:16 labelled a, detector said on
+  F:20 labelled o, detector said a
+  F:21 labelled o, detector said a
+  F:22 labelled o, detector said a
+  F:25 labelled o, detector said a
+  F:26 labelled o, detector said a
+  F:27 labelled o, detector said a
+  F:43 labelled o, detector said a
+  F:44 labelled o, detector said a
+  F:45 labelled o, detector said a

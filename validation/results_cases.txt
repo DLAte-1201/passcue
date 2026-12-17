@@ -1,0 +1,9 @@
+case 8 s, watch 3 s, tuning A+B+D: recheck caught 35, recheck missed 0, needless recheck 0, observed ok 78
+case 8 s, watch 3 s, held-out C+E+F: recheck caught 11, recheck missed 0, needless recheck 4, observed ok 75
+case 8 s, watch 3 s, all six: recheck caught 46, recheck missed 0, needless recheck 4, observed ok 153
+case 10 s, watch 5 s, tuning A+B+D: recheck caught 31, recheck missed 0, needless recheck 0, observed ok 70
+case 10 s, watch 5 s, held-out C+E+F: recheck caught 13, recheck missed 0, needless recheck 6, observed ok 61
+case 10 s, watch 5 s, all six: recheck caught 44, recheck missed 0, needless recheck 6, observed ok 131
+case 15 s, watch 8 s, tuning A+B+D: recheck caught 21, recheck missed 0, needless recheck 0, observed ok 53
+case 15 s, watch 8 s, held-out C+E+F: recheck caught 13, recheck missed 0, needless recheck 3, observed ok 43
+case 15 s, watch 8 s, all six: recheck caught 34, recheck missed 0, needless recheck 3, observed ok 96

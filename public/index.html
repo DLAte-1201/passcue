@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PassCue</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<main id="consent" class="view" hidden>
+  <div class="consent">
+    <h1>PassCue</h1>
+    <p class="lead">A regression checklist runner. It marks the ticks that were given without looking at the result, so they can be looked at again.</p>
+
+    <h2>Before the camera starts</h2>
+    <dl>
+      <dt>What the camera is used for</dt>
+      <dd>While a test case is open, the tool counts the seconds your face is turned to the screen with your eyes open, the seconds your face is turned away or missing, and your blinks. Nothing else is measured. Pulse and breathing are not requested.</dd>
+      <dt>Where the video goes</dt>
+      <dd>Frames go from the camera straight into the SmartSpectra SDK inside this program on this computer. This tool does not show, record, save or upload video. The SDK contacts Presage's service to check the API key and to count usage.</dd>
+      <dt>What is saved</dt>
+      <dd>Your verdicts, your notes, and a few numbers per case (seconds and counts). They go into one report in the <code>runs</code> folder on this computer when you finish. No images and no face landmarks are saved.</dd>
+      <dt>Telemetry</dt>
+      <dd>SDK telemetry is switched off (<code>enableTelemetry: false</code>).</dd>
+      <dt>What the tool does with it</dt>
+      <dd>It does not judge you and never changes a verdict. A Pass or Fail given without the watch time the case asks for is kept and marked "recheck". If the signal cannot be trusted, the case is marked "not observed" instead.</dd>
+      <dt>First five seconds</dt>
+      <dd>Look at the screen the way you normally do. That pose becomes your reference. Press C later if you change how you sit.</dd>
+    </dl>
+    <p id="inputLine" class="dim"></p>
+    <div class="actions">
+      <button id="startCam" class="primary">Start with camera</button>
+      <button id="startNoCam">Start without camera</button>
+    </div>
+    <p class="dim">Without the camera this is a plain checklist. Every tick is stored as "not observed".</p>
+  </div>
+</main>
+
+<div id="run" class="view" hidden>
+  <header>
+    <div class="brand">PassCue <span id="checklistName" class="dim"></span></div>
+    <div id="signal" class="signal" data-key="off"><span class="dot"></span><span id="signalLabel"></span> <span id="signalDetail" class="dim"></span></div>
+    <div id="recheckCount" class="recheck-count"><b id="nRecheck">0</b> to recheck</div>
+    <div id="tally" class="tally"></div>
+    <button id="finish">Finish run</button>
+  </header>
+  <div class="body">
+    <nav id="caseList" aria-label="Test cases"></nav>
+    <section class="case">
+      <div class="case-head"><span id="caseId" class="dim"></span><span id="caseWatch" class="dim"></span></div>
+      <h1 id="caseTitle"></h1>
+      <ol id="caseSteps"></ol>
+      <p id="casePrev" class="dim"></p>
+
+      <div class="meter-block">
+        <div class="meter-label"><span>Eyes on this case</span><b id="meterText"></b></div>
+        <div class="meter" id="meter"><div id="meterFill"></div></div>
+        <div id="numbers" class="numbers"></div>
+      </div>
+
+      <div class="actions">
+        <button data-verdict="pass"><kbd>P</kbd> Pass</button>
+        <button data-verdict="fail"><kbd>F</kbd> Fail</button>
+        <button data-verdict="blocked"><kbd>B</kbd> Blocked</button>
+        <button id="noteBtn"><kbd>N</kbd> Note</button>
+        <span class="dim keys">Arrow keys move. C recalibrates.</span>
+      </div>
+      <div id="noteRow" class="note-row" hidden>
+        <input id="noteInput" type="text" maxlength="500" placeholder="Note for this case. Enter saves, Esc cancels." autocomplete="off">
+      </div>
+      <p id="lastResult" class="last-result"></p>
+      <p id="breakNote" class="break-note" hidden><span id="breakText"></span> <button id="breakOk" class="link">OK</button></p>
+    </section>
+  </div>
+</div>
+
+<main id="report" class="view" hidden>
+  <div class="report">
+    <h1>Run report</h1>
+    <p id="repMeta" class="dim"></p>
+    <div id="repTotals" class="totals"></div>
+    <p class="dim">Verdicts are shown as the tester gave them. "recheck" and "not observed" are marks next to a verdict, not changes to it.</p>
+    <h2>Recheck list</h2>
+    <div id="repRecheck"></div>
+    <h2>Not observed</h2>
+    <div id="repNotObserved"></div>
+    <h2>Low attention windows</h2>
+    <div id="repLow"></div>
+    <h2>Per case</h2>
+    <div id="repCases" class="scroll-x"></div>
+    <p class="actions"><a id="dlMd" class="button" href="/api/report.md">report.md</a> <a id="dlCsv" class="button" href="/api/report.csv">report.csv</a></p>
+    <p id="repSaved" class="dim"></p>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

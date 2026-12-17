@@ -1,0 +1,29 @@
+Tuning clips A, B, D. Top 12:
+  yaw 0.17 pitch 0.03 asp 0.11 roll 25  ->  recall 99.0% not-on caught 94.4% precision 97.1% (fp 3, fn 1)
+  yaw 0.17 pitch 0.03 asp 0.085 roll 25  ->  recall 99.0% not-on caught 94.4% precision 97.1% (fp 3, fn 1)
+  yaw 0.17 pitch 0.03 asp 0.11 roll 15  ->  recall 99.0% not-on caught 94.4% precision 97.1% (fp 3, fn 1)
+  yaw 0.17 pitch 0.03 asp 0.11 roll 11  ->  recall 99.0% not-on caught 94.4% precision 97.1% (fp 3, fn 1)
+  yaw 0.17 pitch 0.03 asp 0.085 roll 15  ->  recall 99.0% not-on caught 94.4% precision 97.1% (fp 3, fn 1)
+  yaw 0.17 pitch 0.03 asp 0.085 roll 11  ->  recall 99.0% not-on caught 94.4% precision 97.1% (fp 3, fn 1)
+  yaw 0.14 pitch 0.04 asp 0.11 roll 25  ->  recall 98.0% not-on caught 94.4% precision 97.1% (fp 3, fn 2)
+  yaw 0.14 pitch 0.03 asp 0.11 roll 25  ->  recall 98.0% not-on caught 94.4% precision 97.1% (fp 3, fn 2)
+  yaw 0.14 pitch 0.04 asp 0.085 roll 25  ->  recall 98.0% not-on caught 94.4% precision 97.1% (fp 3, fn 2)
+  yaw 0.14 pitch 0.03 asp 0.085 roll 25  ->  recall 98.0% not-on caught 94.4% precision 97.1% (fp 3, fn 2)
+  yaw 0.14 pitch 0.04 asp 0.11 roll 15  ->  recall 98.0% not-on caught 94.4% precision 97.1% (fp 3, fn 2)
+  yaw 0.14 pitch 0.05 asp 0.11 roll 11  ->  recall 98.0% not-on caught 94.4% precision 97.1% (fp 3, fn 2)
+Best A+B+D thresholds (yaw 0.17 pitch 0.03 asp 0.11 roll 25) on HELD-OUT clips C+E+F: on-screen seconds 111, not-on seconds 22, unlabelled 7
+  eyes-on precision 94.5%  recall 62.2%  | not-on caught 81.8%
+  confusion  on->on 69  on->not 42  not->on 4  not->not 18
+  by label (label+prediction): {"oo":69,"aa":16,"ao":4,"oa":42,"na":2}
+  clip C: on-screen seconds 37, not-on seconds 2, unlabelled 1
+  eyes-on precision 100.0%  recall 100.0%  | not-on caught 100.0%
+  confusion  on->on 37  on->not 0  not->on 0  not->not 2
+  by label (label+prediction): {"oo":37,"aa":2}
+  clip E: on-screen seconds 26, not-on seconds 14, unlabelled 0
+  eyes-on precision 95.5%  recall 80.8%  | not-on caught 92.9%
+  confusion  on->on 21  on->not 5  not->on 1  not->not 13
+  by label (label+prediction): {"oo":21,"ao":1,"aa":13,"oa":5}
+  clip F: on-screen seconds 48, not-on seconds 6, unlabelled 6
+  eyes-on precision 78.6%  recall 22.9%  | not-on caught 50.0%
+  confusion  on->on 11  on->not 37  not->on 3  not->not 3
+  by label (label+prediction): {"oo":11,"oa":37,"ao":3,"aa":1,"na":2}

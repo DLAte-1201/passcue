@@ -1,0 +1,14 @@
+Leave-one-clip-out: thresholds tuned on five clips, scored on the sixth.
+  held out A: tuned yaw 0.14 pitch 0.08 asp 0.06 roll 11 -> on->on 36 on->not 2 not->on 3 not->not 15
+  held out B: tuned yaw 0.14 pitch 0.08 asp 0.085 roll 11 -> on->on 45 on->not 0 not->on 0 not->not 0
+  held out D: tuned yaw 0.2 pitch 0.08 asp 0.085 roll 25 -> on->on 17 on->not 1 not->on 5 not->not 31
+  held out C: tuned yaw 0.14 pitch 0.08 asp 0.06 roll 11 -> on->on 37 on->not 0 not->on 0 not->not 2
+  held out E: tuned yaw 0.14 pitch 0.08 asp 0.06 roll 11 -> on->on 26 on->not 0 not->on 1 not->not 13
+  held out F: tuned yaw 0.14 pitch 0.04 asp 0.11 roll 25 -> on->on 17 on->not 31 not->on 3 not->not 3
+  total: precision 93.7% recall 84.0% not-on caught 84.2%  (on->on 178 on->not 34 not->on 12 not->not 64)
+Tuned on all six clips, top 5:
+  yaw 0.14 pitch 0.08 asp 0.06 roll 11 -> recall 92.0% not-on caught 89.5% precision 96.1%
+  yaw 0.14 pitch 0.08 asp 0.085 roll 11 -> recall 96.2% not-on caught 84.2% precision 94.4%
+  yaw 0.14 pitch 0.08 asp 0.085 roll 8 -> recall 93.4% not-on caught 86.8% precision 95.2%
+  yaw 0.14 pitch 0.08 asp 0.06 roll 25 -> recall 92.0% not-on caught 88.2% precision 95.6%
+  yaw 0.14 pitch 0.08 asp 0.06 roll 15 -> recall 92.0% not-on caught 88.2% precision 95.6%

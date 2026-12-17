@@ -1,0 +1,129 @@
+:root {
+  --bg: #14171a;
+  --panel: #1b1f23;
+  --raised: #252a30;
+  --text: #eceef0;
+  --dim: #9aa3ab;
+  --faint: #5d666e;
+  --ok: #7cc79a;
+  --warn: #e6b05a;
+  --bad: #e88787;
+  --s1: 13px;
+  --s2: 15px;
+  --s3: 19px;
+  --s4: 30px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 var(--s2)/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+[hidden] { display: none !important; }
+h1 { font-size: var(--s4); font-weight: 600; line-height: 1.2; margin: 0; }
+h2 { font-size: var(--s3); font-weight: 600; margin: 32px 0 10px; }
+p { margin: 0 0 10px; }
+b { font-weight: 600; }
+.dim { color: var(--dim); }
+code { font-family: inherit; color: var(--dim); }
+kbd { font: inherit; font-weight: 600; color: var(--text); background: var(--bg); padding: 1px 7px; margin-right: 6px; }
+button, .button {
+  font: inherit; color: var(--text); background: var(--raised); border: 0; padding: 9px 16px; cursor: pointer; text-decoration: none; display: inline-block;
+}
+button:hover, .button:hover { background: #2f353c; }
+button:focus-visible, .button:focus-visible, input:focus-visible, nav a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button.primary { background: var(--text); color: var(--bg); font-weight: 600; }
+button.primary:hover { background: #fff; }
+button.link { background: none; padding: 0 4px; text-decoration: underline; color: var(--dim); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
+
+/* consent */
+.consent { max-width: 1000px; margin: 0 auto; padding: 30px 24px 28px; }
+.consent .lead { color: var(--dim); margin: 6px 0 0; }
+.consent h2 { margin: 20px 0 6px; }
+.consent dl { display: grid; grid-template-columns: 210px 1fr; gap: 9px 24px; margin: 0 0 14px; }
+.consent dt { font-weight: 600; }
+.consent dd { margin: 0; color: var(--dim); }
+.consent .actions { margin: 14px 0 8px; }
+
+/* run */
+#run { height: 100%; display: flex; flex-direction: column; }
+header {
+  display: flex; align-items: center; gap: 28px; padding: 0 20px; height: 56px; flex: none; background: var(--panel);
+}
+.brand { font-weight: 600; white-space: nowrap; }
+.brand .dim { font-weight: 400; margin-left: 8px; }
+.signal { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; }
+.signal .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex: none; }
+.signal[data-key="ok"] .dot { background: var(--ok); }
+.signal[data-key="away"] .dot, .signal[data-key="noface"] .dot { background: var(--warn); }
+.signal[data-key="settling"] .dot { background: var(--dim); }
+.recheck-count { white-space: nowrap; color: var(--dim); }
+.recheck-count b { font-size: var(--s3); color: var(--text); margin-right: 4px; }
+.recheck-count.some b { color: var(--warn); }
+.tally { white-space: nowrap; color: var(--dim); font-size: var(--s1); }
+.tally b { color: var(--text); }
+
+.body { flex: 1; display: flex; min-height: 0; }
+nav { width: 330px; flex: none; overflow-y: auto; padding: 10px 0; background: var(--panel); }
+nav a {
+  display: grid; grid-template-columns: 78px 1fr auto; gap: 8px; align-items: baseline; padding: 5px 16px 5px 20px;
+  color: var(--dim); text-decoration: none; font-size: var(--s1); cursor: pointer;
+}
+nav a .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav a .m { white-space: nowrap; }
+nav a.active { background: var(--raised); color: var(--text); }
+nav a.active .id { font-weight: 600; }
+.m.pass { color: var(--ok); }
+.m.fail { color: var(--bad); }
+.m.blocked { color: var(--dim); }
+.m.flag { color: var(--warn); }
+
+.case { flex: 1; min-width: 0; overflow-y: auto; padding: 26px 40px 20px; display: flex; flex-direction: column; }
+.case-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.case ol { margin: 14px 0 6px; padding-left: 24px; font-size: var(--s3); line-height: 1.45; max-width: 60em; }
+.case ol li { margin-bottom: 2px; }
+#casePrev { min-height: 1.5em; margin: 0; }
+
+.meter-block { margin: 14px 0 20px; max-width: 900px; }
+.meter-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.meter-label b { font-size: var(--s3); }
+.meter { position: relative; height: 18px; background: var(--raised); }
+#meterFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--dim); }
+.meter.reached #meterFill { background: var(--ok); }
+.meter.off #meterFill { display: none; }
+.numbers { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; color: var(--dim); font-size: var(--s1); }
+.numbers b { color: var(--text); }
+
+.keys { margin-left: 8px; font-size: var(--s1); }
+.note-row { margin-top: 12px; max-width: 900px; }
+.note-row input { width: 100%; font: inherit; color: var(--text); background: var(--raised); border: 0; padding: 9px 12px; }
+.last-result { margin: 18px 0 0; min-height: 1.5em; }
+.last-result .flag { color: var(--warn); font-weight: 600; }
+.last-result .plain { font-weight: 600; }
+.break-note { margin: 10px 0 0; color: var(--dim); }
+
+/* report */
+.report { max-width: 1240px; margin: 0 auto; padding: 36px 24px 48px; }
+.totals { display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 18px 0 14px; }
+.totals div { color: var(--dim); }
+.totals b { display: block; font-size: var(--s4); line-height: 1.15; color: var(--text); }
+.totals .flag b { color: var(--warn); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s1); }
+th { text-align: left; font-weight: 600; color: var(--dim); padding: 5px 14px 5px 0; white-space: nowrap; }
+td { padding: 5px 14px 5px 0; vertical-align: top; }
+tbody tr:nth-child(odd) td { background: var(--panel); }
+td.num, th.num { text-align: right; }
+td .flag { color: var(--warn); }
+.scroll-x { overflow-x: auto; }
+.report .actions { margin-top: 22px; }
+
+@media (min-width: 1700px) {
+  :root { --s1: 15px; --s2: 17px; --s3: 22px; --s4: 36px; }
+  nav { width: 420px; }
+  nav a { grid-template-columns: 96px 1fr auto; }
+  header { height: 64px; }
+  .case { padding: 40px 64px 28px; }
+  .meter { height: 22px; }
+  .meter-block, .note-row { max-width: 1100px; }
+}
